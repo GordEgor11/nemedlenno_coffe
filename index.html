@@ -1,0 +1,2666 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Немедленно кофе | Меню</title>
+    <link rel="icon" href="coffee.ico" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        background: #050505;
+        color: #0a0a0a;
+        overflow-x: hidden;
+        overflow-x: clip;
+        scroll-behavior: smooth;
+        overscroll-behavior-x: none;
+      }
+
+      .hero-transition-stage {
+        position: relative;
+        z-index: 0;
+        height: 200vh;
+        height: 200dvh;
+        background: #050505;
+      }
+
+      .coffee-hero {
+        --hero-bg-position: center;
+        position: sticky;
+        top: 0;
+        z-index: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 24px;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: hidden;
+        background: #050505;
+        isolation: isolate;
+      }
+
+      .hero-image {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: var(--hero-bg-position);
+        filter: grayscale(1) contrast(1.08);
+      }
+
+      .coffee-hero::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.1) 34%, rgba(0, 0, 0, 0.34) 100%),
+          radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.2), transparent 36%);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .hero-nav {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 760px);
+        padding: 8px 0;
+      }
+
+      .hero-nav__links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(24px, 5vw, 72px);
+        width: 100%;
+      }
+
+      .hero-nav__link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.88);
+        font: 600 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+        text-decoration: none;
+        text-transform: uppercase;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.52);
+        transition:
+          color 220ms ease,
+          transform 220ms ease;
+      }
+
+      .hero-nav__link::after {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        left: 0;
+        height: 1px;
+        content: "";
+        background: currentColor;
+        opacity: 0;
+        transform: scaleX(0.3);
+        transform-origin: center;
+        transition:
+          opacity 220ms ease,
+          transform 220ms ease;
+      }
+
+      .hero-nav__link:hover,
+      .hero-nav__link:focus-visible {
+        color: rgba(255, 255, 255, 0.94);
+        transform: translateY(-1px);
+        outline: none;
+      }
+
+      .hero-nav__link:hover::after,
+      .hero-nav__link:focus-visible::after {
+        opacity: 0.72;
+        transform: scaleX(1);
+      }
+
+      .hero-icons {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .hero-typing {
+        position: absolute;
+        top: clamp(118px, 22vh, 206px);
+        left: 50%;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: min(11ch, calc(100vw - 32px));
+        color: rgba(255, 255, 255, 0.92);
+        font: 900 clamp(1.2rem, 3.1vw, 3.15rem)/1 "Arial Black", "Arial Narrow", Arial, sans-serif;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        text-shadow:
+          0 2px 14px rgba(0, 0, 0, 0.86),
+          0 0 20px rgba(255, 255, 255, 0.14);
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .hero-typing__word {
+        display: inline-block;
+        flex: 0 0 auto;
+        min-width: 0;
+        white-space: nowrap;
+      }
+
+      @keyframes hero-caret {
+        0%,
+        52% {
+          opacity: 1;
+        }
+
+        53%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .hero-typing::after {
+        width: 0.08em;
+        height: 0.92em;
+        margin-left: 0.14em;
+        content: "";
+        background: currentColor;
+        box-shadow: 0 0 16px rgba(255, 255, 255, 0.48);
+        animation: hero-caret 760ms steps(1, end) infinite;
+      }
+
+      .hero-cup-icon {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: var(--size);
+        height: var(--size);
+        opacity: var(--opacity);
+        transform: translate3d(0, 0, 0);
+        rotate: var(--rotate);
+        will-change: transform;
+      }
+
+      .hero-cup-icon img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter:
+          drop-shadow(0 10px 24px rgba(0, 0, 0, 0.48))
+          drop-shadow(0 0 14px rgba(255, 255, 255, 0.14));
+      }
+
+      .hero-cup-icon--one {
+        top: 24%;
+        left: 7%;
+        --size: clamp(70px, 8vw, 122px);
+        --opacity: 0.72;
+        --rotate: -8deg;
+      }
+
+      .hero-cup-icon--two {
+        top: 30%;
+        right: 8%;
+        --size: clamp(86px, 10vw, 150px);
+        --opacity: 0.78;
+        --rotate: 7deg;
+      }
+
+      .hero-cup-icon--three {
+        right: 22%;
+        bottom: 18%;
+        --size: clamp(58px, 6.5vw, 104px);
+        --opacity: 0.62;
+        --rotate: -12deg;
+      }
+
+      .hero-cup-icon--four {
+        bottom: 14%;
+        left: 18%;
+        --size: clamp(52px, 6vw, 92px);
+        --opacity: 0.58;
+        --rotate: 11deg;
+      }
+
+      .hero-cup-icon--five {
+        top: 58%;
+        left: 48%;
+        --size: clamp(48px, 5.4vw, 82px);
+        --opacity: 0.5;
+        --rotate: 5deg;
+      }
+
+      .hero-croissant-icon {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: var(--size);
+        height: var(--size);
+        opacity: var(--opacity);
+        transform: translate3d(0, 0, 0);
+        rotate: var(--rotate);
+        will-change: transform;
+      }
+
+      .hero-croissant-icon img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter:
+          drop-shadow(0 12px 26px rgba(0, 0, 0, 0.5))
+          drop-shadow(0 0 12px rgba(255, 255, 255, 0.1));
+      }
+
+      .hero-croissant-icon--one {
+        top: 18%;
+        left: 14%;
+        --size: clamp(54px, 6.8vw, 104px);
+        --opacity: 0.7;
+        --rotate: 13deg;
+      }
+
+      .hero-croissant-icon--two {
+        top: 20%;
+        right: 14%;
+        --size: clamp(58px, 7.2vw, 112px);
+        --opacity: 0.72;
+        --rotate: -10deg;
+      }
+
+      .hero-croissant-icon--three {
+        bottom: 18%;
+        left: 9%;
+        --size: clamp(42px, 5.2vw, 78px);
+        --opacity: 0.52;
+        --rotate: 7deg;
+      }
+
+      .hero-tagline {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(76px, 13vh, 138px);
+        z-index: 3;
+        width: min(1040px, calc(100vw - 40px));
+        margin: 0;
+        color: rgba(255, 255, 255, 0.94);
+        font: 900 clamp(1.18rem, 2.7vw, 2.55rem)/1.02 "Arial Black", "Arial Narrow", Arial, sans-serif;
+        letter-spacing: 0;
+        text-align: center;
+        text-transform: uppercase;
+        text-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.82),
+          0 0 14px rgba(255, 255, 255, 0.12);
+        transform: translateX(-50%);
+      }
+
+      .hero-menu-transition {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 2;
+        height: 200vh;
+        height: 200dvh;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .hero-menu-transition__panel {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: #ffffff;
+        transform: translate3d(0, 100vh, 0);
+        transform: translate3d(0, 100dvh, 0);
+        will-change: transform;
+      }
+
+      .hero-menu-transition__photos {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .hero-menu-transition__photo {
+        position: absolute;
+        display: block;
+        width: var(--photo-size);
+        height: var(--photo-size);
+        overflow: hidden;
+        border: 1px solid rgba(17, 17, 17, 0.08);
+        border-radius: 9999px;
+        background: #f5f2ed;
+        box-shadow: 0 20px 54px rgba(17, 17, 17, 0.16);
+        opacity: 0;
+        transform: scale(0.95);
+        transition:
+          opacity 420ms ease,
+          transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+      }
+
+      .hero-menu-transition__photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-menu-transition__photo--one {
+        top: 9%;
+        left: 8%;
+        --photo-size: clamp(120px, 15vw, 220px);
+      }
+
+      .hero-menu-transition__photo--two {
+        top: 8%;
+        right: 8%;
+        left: auto;
+        --photo-size: clamp(120px, 15vw, 220px);
+      }
+
+      .hero-menu-transition__photo--three {
+        top: 41%;
+        left: 3%;
+        right: auto;
+        --photo-size: clamp(104px, 11vw, 156px);
+      }
+
+      .hero-menu-transition__photo--four {
+        top: 41%;
+        right: 3%;
+        --photo-size: clamp(104px, 11vw, 156px);
+      }
+
+      .hero-menu-transition__photo--five {
+        top: 7%;
+        left: 50%;
+        --photo-size: clamp(96px, 10vw, 150px);
+        transform: translateX(-50%) scale(0.95);
+      }
+
+      .hero-menu-transition__photos.is-photos-shown .hero-menu-transition__photo {
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+      }
+
+      .hero-menu-transition__photos.is-photos-shown .hero-menu-transition__photo--five {
+        transform: translateX(-50%);
+      }
+
+      .hero-menu-transition__center {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(24px, 3.2vw, 36px);
+        width: min(100%, 960px);
+        padding: 0 24px;
+        pointer-events: none;
+        transform: translateY(clamp(18px, 3dvh, 30px));
+      }
+
+      .hero-menu-transition__text {
+        position: relative;
+        max-width: 900px;
+        margin: 0;
+        padding: 0;
+        color: #111111;
+        font: 500 clamp(30px, 4.8vw, 64px)/1.08 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: -0.02em;
+        text-align: center;
+        text-wrap: balance;
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+        transition:
+          opacity 760ms ease,
+          transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+      }
+
+      .hero-menu-transition__text.is-text-shown {
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+      }
+
+      .cinema-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        overflow: hidden;
+        background: #020202;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 560ms cubic-bezier(0.77, 0, 0.18, 1),
+          visibility 0s linear 560ms;
+        will-change: opacity;
+      }
+
+      .cinema-curtain::before,
+      .cinema-curtain::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+      }
+
+      .cinema-curtain::before {
+        background:
+          radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.14), transparent 28%),
+          radial-gradient(ellipse at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.74) 72%, #000000 100%);
+        opacity: 0.82;
+        transform: scale(1.08);
+      }
+
+      .cinema-curtain::after {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 4px 4px;
+        mix-blend-mode: screen;
+        opacity: 0.07;
+      }
+
+      body.is-cinema-transitioning {
+        cursor: wait;
+      }
+
+      body.is-cinema-transitioning .cinema-curtain {
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+      }
+
+      .site-main {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        overflow-x: clip;
+        contain: paint;
+      }
+
+      .menu-section {
+        position: relative;
+        overflow: hidden;
+        overflow-anchor: none;
+        padding: clamp(80px, 11vw, 160px) 20px clamp(88px, 12vw, 180px);
+        background:
+          radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.12), transparent 24%),
+          linear-gradient(180deg, #050505 0%, #101010 48%, #050505 100%);
+        color: #ffffff;
+        font-family: "Cabinet Grotesk", "Arial Black", "Arial Narrow", Arial, sans-serif;
+      }
+
+      .menu-section::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 44px 44px;
+        opacity: 0.28;
+        pointer-events: none;
+      }
+
+      .menu-shell {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, calc(100vw - 40px));
+        margin: 0 auto;
+      }
+
+      .menu-switch {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        width: min(440px, 100%);
+        margin: 0 auto clamp(20px, 3vw, 30px);
+        padding: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+      }
+
+      .menu-tab {
+        appearance: none;
+        min-height: 40px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: rgba(5, 5, 5, 0.76);
+        cursor: pointer;
+        font: 700 clamp(0.72rem, 1.35vw, 0.92rem)/1 Arial, sans-serif;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        transition:
+          background 180ms ease,
+          box-shadow 180ms ease,
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .menu-tab:last-child {
+        border-right: 0;
+      }
+
+      .menu-tab:hover,
+      .menu-tab:focus-visible {
+        outline: 1px solid rgba(255, 255, 255, 0.84);
+        outline-offset: 3px;
+        transform: translateY(-1px);
+      }
+
+      .menu-tab[aria-selected="true"] {
+        background: #111111;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        color: #ffffff;
+      }
+
+      .menu-tab[data-menu-tab="spring"][aria-selected="true"] {
+        background: #b8dfaf;
+        box-shadow: 0 8px 22px rgba(184, 223, 175, 0.34);
+        color: #7f3f49;
+      }
+
+      .menu-panel[hidden] {
+        display: none;
+      }
+
+      .menu-board {
+        overflow: hidden;
+        border: 1px solid #0a0a0a;
+        background: #f7f7f7;
+        box-shadow: 18px 18px 0 #000000;
+      }
+
+      .menu-board__top {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: clamp(18px, 3vw, 34px);
+        padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 46px) 10px;
+      }
+
+      .menu-title {
+        margin: 0;
+        color: #050505;
+        font-size: clamp(2.8rem, 7vw, 6.2rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .menu-rule {
+        display: block;
+        height: clamp(5px, 0.6vw, 8px);
+        background: #050505;
+      }
+
+      .menu-list {
+        display: grid;
+        gap: 0;
+        padding: clamp(10px, 2vw, 20px) 0 clamp(18px, 3vw, 34px);
+      }
+
+      .menu-group {
+        border-top: 1px solid #111111;
+      }
+
+      .menu-group__heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(112px, max-content) minmax(108px, max-content);
+        gap: clamp(28px, 4vw, 46px);
+        align-items: baseline;
+        padding: 16px clamp(20px, 4vw, 46px);
+        background: #050505;
+        color: #ffffff;
+        font-size: clamp(1.5rem, 3vw, 2.35rem);
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .menu-group__heading span:nth-child(n + 2) {
+        justify-self: end;
+      }
+
+      .menu-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(112px, max-content) minmax(108px, max-content);
+        gap: clamp(28px, 4vw, 46px);
+        align-items: baseline;
+        padding: 12px clamp(20px, 4vw, 46px);
+        border-top: 1px solid rgba(0, 0, 0, 0.14);
+        color: #0a0a0a;
+      }
+
+      .menu-item:first-child {
+        border-top: 0;
+      }
+
+      .menu-item__name,
+      .menu-item__volume,
+      .menu-item__price {
+        font-size: clamp(1.42rem, 2.4vw, 2.2rem);
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+
+      .menu-item__name {
+        min-width: 0;
+        font-weight: 900;
+        overflow-wrap: anywhere;
+      }
+
+      .menu-item__volume,
+      .menu-item__price {
+        justify-self: end;
+        font-family: Arial, sans-serif;
+        font-weight: 800;
+      }
+
+      .menu-item__note {
+        grid-column: 1 / 2;
+        margin-top: 4px;
+        color: #222222;
+        font-family: Arial, sans-serif;
+        font-size: clamp(1rem, 1.7vw, 1.28rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: 0;
+      }
+
+      .menu-footnotes {
+        display: grid;
+        gap: 8px;
+        padding: 22px clamp(20px, 4vw, 46px) clamp(28px, 4vw, 42px);
+        border-top: 1px solid rgba(0, 0, 0, 0.14);
+        color: #0a0a0a;
+        font-family: Arial, sans-serif;
+        font-size: clamp(1.2rem, 2.1vw, 1.9rem);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      .spring-board {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(154, 79, 88, 0.78);
+        background:
+          radial-gradient(circle at 82% 18%, rgba(255, 220, 218, 0.4), transparent 22%),
+          radial-gradient(circle at 16% 86%, rgba(255, 231, 218, 0.34), transparent 24%),
+          #b8dfaf;
+        box-shadow: 18px 18px 0 #050505;
+        color: #9a4f58;
+        font-family: "Cabinet Grotesk", "Arial Black", "Arial Narrow", Arial, sans-serif;
+      }
+
+      .spring-board::before,
+      .spring-board::after {
+        display: none;
+      }
+
+      .spring-flower {
+        display: none;
+      }
+
+      .spring-flower::before,
+      .spring-flower::after {
+        position: absolute;
+        inset: 12%;
+        content: "";
+        border: 3px solid rgba(255, 255, 255, 0.62);
+        border-radius: 45% 55% 48% 52%;
+      }
+
+      .spring-flower::before {
+        transform: rotate(62deg);
+      }
+
+      .spring-flower::after {
+        transform: rotate(124deg);
+      }
+
+      .spring-flower--top {
+        top: 38px;
+        right: 7%;
+        --size: clamp(72px, 13vw, 140px);
+        --rotate: 20deg;
+      }
+
+      .spring-flower--mid {
+        top: 34%;
+        left: 49%;
+        --size: clamp(72px, 13vw, 150px);
+        --rotate: -18deg;
+      }
+
+      .spring-flower--small {
+        right: 58%;
+        bottom: 28%;
+        --size: clamp(58px, 9vw, 98px);
+        --rotate: 8deg;
+      }
+
+      .spring-content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        margin: 0;
+      }
+
+      .spring-title {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: clamp(18px, 3vw, 34px);
+        margin: 0;
+        padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 46px) 10px;
+        color: #9b4b55;
+        font: 900 clamp(2.8rem, 7vw, 6.2rem)/0.92 "Arial Black", "Arial Narrow", Arial, sans-serif;
+        letter-spacing: 0;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      .spring-title::after {
+        display: block;
+        height: clamp(5px, 0.6vw, 8px);
+        content: "";
+        background: #9b4b55;
+      }
+
+      .spring-list {
+        display: grid;
+        gap: 0;
+        padding: clamp(10px, 2vw, 20px) 0 clamp(18px, 3vw, 34px);
+      }
+
+      .spring-group {
+        border-top: 1px solid rgba(154, 79, 88, 0.58);
+      }
+
+      .spring-heading,
+      .spring-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(112px, max-content) minmax(108px, max-content);
+        gap: clamp(28px, 4vw, 46px);
+        align-items: baseline;
+      }
+
+      .spring-heading {
+        padding: 16px clamp(20px, 4vw, 46px);
+        background: #9a4f58;
+        color: #b8dfaf;
+        font-size: clamp(1.45rem, 3vw, 2.35rem);
+        font-weight: 900;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .spring-heading span:nth-child(n + 2),
+      .spring-row__volume,
+      .spring-row__price {
+        justify-self: end;
+      }
+
+      .spring-row {
+        padding: 12px clamp(20px, 4vw, 46px);
+        border-top: 1px solid rgba(154, 79, 88, 0.24);
+        color: #a3575f;
+        font-size: clamp(1.42rem, 2.4vw, 2.2rem);
+        font-weight: 800;
+        line-height: 1.04;
+      }
+
+      .spring-row__name {
+        min-width: 0;
+        font-weight: 900;
+        overflow-wrap: anywhere;
+        text-transform: lowercase;
+      }
+
+      .spring-row__volume,
+      .spring-row__price {
+        font-family: Arial, sans-serif;
+        font-weight: 800;
+      }
+
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+
+      .gallery-section {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(78px, 10vw, 150px) 0 clamp(92px, 12vw, 170px);
+        background:
+          radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.12), transparent 22%),
+          linear-gradient(180deg, #050505 0%, #111111 50%, #050505 100%);
+        color: #ffffff;
+        font-family: "Cabinet Grotesk", "Arial Black", "Arial Narrow", Arial, sans-serif;
+      }
+
+      .gallery-section::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        opacity: 0.32;
+        pointer-events: none;
+      }
+
+      .gallery-shell {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100vw - 40px));
+        margin: 0 auto;
+      }
+
+      .gallery-heading {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) 1fr;
+        gap: clamp(18px, 3vw, 34px);
+        align-items: end;
+        margin-bottom: clamp(36px, 6vw, 76px);
+      }
+
+      .gallery-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(3rem, 8vw, 7rem);
+        line-height: 0.88;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .gallery-rule {
+        display: block;
+        height: clamp(5px, 0.6vw, 8px);
+        margin-bottom: clamp(8px, 1.2vw, 16px);
+        background: #ffffff;
+      }
+
+      .gallery-stage {
+        position: relative;
+        min-height: clamp(430px, 58vw, 680px);
+      }
+
+      .gallery-track {
+        position: absolute;
+        inset: 0;
+      }
+
+      .gallery-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: clamp(230px, 31vw, 440px);
+        aspect-ratio: 4 / 5;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #050505;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.56);
+        transition:
+          opacity 360ms ease,
+          transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+          filter 360ms ease;
+        will-change: transform, opacity;
+      }
+
+      .gallery-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.28) contrast(1.05) saturate(0.92);
+        transition: filter 360ms ease, transform 520ms ease;
+      }
+
+      .gallery-card.is-active {
+        z-index: 5;
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.14);
+      }
+
+      .gallery-card.is-active img {
+        filter: grayscale(0) contrast(1.04) saturate(1.02);
+      }
+
+      .gallery-card.is-prev {
+        z-index: 3;
+        opacity: 0.78;
+        transform: translate(calc(-50% - min(29vw, 350px)), -50%) scale(0.82);
+      }
+
+      .gallery-card.is-next {
+        z-index: 3;
+        opacity: 0.78;
+        transform: translate(calc(-50% + min(29vw, 350px)), -50%) scale(0.82);
+      }
+
+      .gallery-card.is-far-prev {
+        z-index: 2;
+        opacity: 0.42;
+        transform: translate(calc(-50% - min(50vw, 620px)), -50%) scale(0.66);
+      }
+
+      .gallery-card.is-far-next {
+        z-index: 2;
+        opacity: 0.42;
+        transform: translate(calc(-50% + min(50vw, 620px)), -50%) scale(0.66);
+      }
+
+      .gallery-card.is-hidden {
+        pointer-events: none;
+      }
+
+      .gallery-card:not(.is-active):not(.is-hidden) {
+        cursor: pointer;
+      }
+
+      .gallery-card:not(.is-active):not(.is-hidden):hover img {
+        transform: scale(1.04);
+      }
+
+      .gallery-card:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.86);
+        outline-offset: 8px;
+      }
+
+      .gallery-controls {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: clamp(20px, 4vw, 36px);
+      }
+
+      .gallery-button {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #ffffff;
+        cursor: pointer;
+        font: 900 2.25rem/1 Arial, sans-serif;
+        transition:
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .gallery-button:hover,
+      .gallery-button:focus-visible {
+        outline: none;
+        color: rgba(255, 255, 255, 0.64);
+        transform: translateY(-2px) scale(1.08);
+      }
+
+      .gallery-button span {
+        display: block;
+        transform: translateY(-1px);
+      }
+
+      .contact-section {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(54px, 7vw, 96px) 20px clamp(58px, 8vw, 104px);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background: #050505;
+        color: #ffffff;
+        font-family: "Cabinet Grotesk", "Arial Black", "Arial Narrow", Arial, sans-serif;
+      }
+
+      .contact-section::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        opacity: 0.12;
+        pointer-events: none;
+      }
+
+      .contact-shell {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100vw - 40px));
+        margin: 0 auto;
+      }
+
+      .contact-heading {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) 1fr;
+        gap: clamp(14px, 2.4vw, 28px);
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 46px);
+      }
+
+      .contact-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(2rem, 4.8vw, 4.2rem);
+        line-height: 0.94;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .contact-rule {
+        display: block;
+        height: 2px;
+        margin-bottom: clamp(6px, 1vw, 12px);
+        background: #ffffff;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1fr);
+        gap: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .contact-phone {
+        display: flex;
+        align-items: center;
+        min-height: 0;
+        padding: clamp(18px, 3vw, 32px) clamp(18px, 3.4vw, 38px) clamp(18px, 3vw, 32px) 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        background: transparent;
+        color: #ffffff;
+        text-decoration: none;
+        transition:
+          opacity 180ms ease,
+          transform 220ms ease;
+      }
+
+      .contact-phone:hover,
+      .contact-phone:focus-visible {
+        outline: 1px solid #ffffff;
+        outline-offset: 5px;
+        opacity: 0.7;
+        transform: translateY(-1px);
+      }
+
+      .contact-phone__number {
+        display: block;
+        color: #ffffff;
+        font-size: clamp(1.45rem, 3.2vw, 2.8rem);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-details {
+        display: grid;
+        align-content: center;
+        gap: clamp(18px, 2.6vw, 30px);
+        padding: clamp(18px, 3vw, 32px) 0 clamp(18px, 3vw, 32px) clamp(18px, 3.4vw, 38px);
+        border: 0;
+        background: transparent;
+        color: #ffffff;
+      }
+
+      .contact-detail {
+        display: grid;
+        gap: 12px;
+      }
+
+      .contact-detail__label {
+        color: #ffffff;
+        font: 800 clamp(0.72rem, 1vw, 0.86rem)/1 Arial, sans-serif;
+        letter-spacing: 0;
+        opacity: 0.58;
+        text-transform: uppercase;
+      }
+
+      .contact-address {
+        margin: 0;
+        color: #ffffff;
+        font-style: normal;
+        font-size: clamp(1.12rem, 1.9vw, 1.72rem);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .contact-note {
+        margin: 0;
+        color: #ffffff;
+        font: 900 clamp(0.82rem, 1.15vw, 1rem)/1.18 Arial, sans-serif;
+        letter-spacing: 0;
+        opacity: 0.66;
+        text-transform: uppercase;
+      }
+
+      .contact-map {
+        position: relative;
+        overflow: hidden;
+        height: clamp(300px, 42vw, 480px);
+        margin-top: clamp(22px, 3.2vw, 36px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: #111111;
+      }
+
+      .contact-map iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .contact-map__link {
+        position: absolute;
+        right: clamp(12px, 2vw, 18px);
+        bottom: clamp(12px, 2vw, 18px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        background: rgba(5, 5, 5, 0.82);
+        color: #ffffff;
+        font: 900 0.78rem/1 Arial, sans-serif;
+        letter-spacing: 0;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .contact-map__link:hover,
+      .contact-map__link:focus-visible {
+        outline: none;
+        background: #ffffff;
+        color: #050505;
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 1080px) {
+        .coffee-hero {
+          --hero-bg-position: center 46%;
+        }
+      }
+
+      @media (min-width: 641px) and (max-width: 900px) {
+        .hero-menu-transition__center {
+          width: min(100%, 560px);
+          padding: 0 28px;
+        }
+
+        .hero-menu-transition__text {
+          max-width: 500px;
+          font-size: clamp(34px, 4.6vw, 42px);
+        }
+
+        .hero-menu-transition__photo--three {
+          left: 2%;
+          --photo-size: clamp(92px, 12vw, 112px);
+        }
+
+        .hero-menu-transition__photo--four {
+          right: 2%;
+          --photo-size: clamp(92px, 12vw, 112px);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .coffee-hero {
+          --hero-bg-position: center 44%;
+          align-items: flex-start;
+          min-height: 100dvh;
+          padding: 14px;
+        }
+
+        .hero-nav {
+          width: 100%;
+        }
+
+        .hero-nav__links {
+          flex-wrap: wrap;
+          gap: 8px 18px;
+        }
+
+        .hero-nav__link {
+          min-height: 26px;
+          font-size: 12px;
+        }
+
+        .hero-cup-icon--one {
+          top: 31%;
+          left: 5%;
+          --size: clamp(46px, 15vw, 66px);
+          --opacity: 0.58;
+        }
+
+        .hero-cup-icon--two {
+          top: 38%;
+          right: 5%;
+          --size: clamp(50px, 16vw, 72px);
+          --opacity: 0.62;
+        }
+
+        .hero-cup-icon--three {
+          right: 8%;
+          bottom: 22%;
+          --size: clamp(40px, 12vw, 58px);
+        }
+
+        .hero-cup-icon--four {
+          bottom: 25%;
+          left: 8%;
+          --size: clamp(38px, 11vw, 54px);
+        }
+
+        .hero-cup-icon--five {
+          display: none;
+        }
+
+        .hero-croissant-icon--one {
+          top: 24%;
+          left: 3%;
+          --size: clamp(36px, 12vw, 52px);
+          --opacity: 0.5;
+        }
+
+        .hero-croissant-icon--two {
+          top: 27%;
+          right: 3%;
+          --size: clamp(36px, 12vw, 52px);
+          --opacity: 0.52;
+        }
+
+        .hero-croissant-icon--three {
+          display: none;
+        }
+
+        .hero-typing {
+          top: clamp(82px, 17dvh, 132px);
+          width: calc(100vw - 32px);
+          font-size: clamp(1.06rem, 7vw, 1.8rem);
+        }
+
+        .hero-tagline {
+          bottom: max(42px, env(safe-area-inset-bottom));
+          width: min(360px, calc(100vw - 28px));
+          font-size: clamp(1.12rem, 5.8vw, 1.78rem);
+          line-height: 1.04;
+        }
+
+        .hero-menu-transition__center {
+          gap: 20px;
+          width: min(100%, 380px);
+          padding: 0 22px;
+          transform: translateY(clamp(32px, 6dvh, 46px));
+        }
+
+        .hero-menu-transition__text {
+          max-width: 360px;
+          font-size: clamp(32px, 11vw, 48px);
+        }
+
+        .hero-menu-transition__photo {
+          box-shadow: 0 14px 34px rgba(17, 17, 17, 0.13);
+        }
+
+        .hero-menu-transition__photo--one {
+          top: 8%;
+          left: 5%;
+          --photo-size: clamp(90px, 28vw, 150px);
+        }
+
+        .hero-menu-transition__photo--two {
+          top: 7%;
+          right: 5%;
+          left: auto;
+          --photo-size: clamp(90px, 28vw, 150px);
+        }
+
+        .hero-menu-transition__photo--three {
+          top: auto;
+          bottom: 9%;
+          left: 8%;
+          right: auto;
+          display: block;
+          --photo-size: clamp(84px, 25vw, 126px);
+        }
+
+        .hero-menu-transition__photo--four {
+          top: auto;
+          right: 8%;
+          bottom: 9%;
+          --photo-size: clamp(84px, 25vw, 126px);
+        }
+
+        .hero-menu-transition__photo--five {
+          top: 22%;
+          left: 50%;
+          display: block;
+          --photo-size: clamp(78px, 22vw, 112px);
+          transform: translateX(-50%) scale(0.95);
+        }
+
+        .hero-menu-transition__photos.is-photos-shown .hero-menu-transition__photo--five {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-height: 560px) and (orientation: landscape) {
+        .coffee-hero {
+          --hero-bg-position: center;
+          min-height: 520px;
+        }
+
+        .hero-tagline {
+          bottom: 36px;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .menu-board {
+          box-shadow: 10px 10px 0 #000000;
+        }
+
+        .spring-board {
+          box-shadow: 10px 10px 0 #050505;
+        }
+
+        .menu-board__top,
+        .spring-title {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .menu-rule,
+        .spring-title::after {
+          width: min(240px, 100%);
+        }
+
+        .menu-group__heading,
+        .menu-item {
+          grid-template-columns: minmax(0, 1fr) minmax(112px, max-content) minmax(118px, max-content);
+          gap: clamp(30px, 4vw, 40px);
+        }
+
+        .spring-heading,
+        .spring-row {
+          grid-template-columns: minmax(0, 1fr) minmax(112px, max-content) minmax(118px, max-content);
+          gap: clamp(30px, 4vw, 40px);
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-phone {
+          min-height: 0;
+          padding-right: 0;
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: none;
+        }
+
+        .contact-details {
+          padding-left: 0;
+        }
+
+      }
+
+      @media (max-width: 620px) {
+        .menu-section {
+          padding: 70px 12px 82px;
+        }
+
+        .menu-shell {
+          width: 100%;
+        }
+
+        .menu-board,
+        .spring-board {
+          box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+        }
+
+        .menu-board__top {
+          padding: 22px 18px 10px;
+        }
+
+        .menu-title {
+          font-size: clamp(2.2rem, 11vw, 3.7rem);
+          line-height: 0.94;
+        }
+
+        .menu-group__heading {
+          grid-template-columns: 1fr;
+          gap: 0;
+          padding: 13px 18px;
+          font-size: clamp(1.18rem, 6.2vw, 1.7rem);
+        }
+
+        .menu-group__heading span:not(:first-child) {
+          display: none;
+        }
+
+        .menu-item {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 6px 12px;
+          padding: 14px 18px;
+        }
+
+        .menu-item__name,
+        .menu-item__price {
+          font-size: clamp(1.08rem, 5.6vw, 1.48rem);
+        }
+
+        .menu-item__volume {
+          grid-column: 1 / 2;
+          grid-row: 2 / 3;
+          justify-self: start;
+          color: #333333;
+          font-size: 1rem;
+        }
+
+        .menu-item__price {
+          grid-column: 2 / 3;
+          grid-row: 1 / 2;
+        }
+
+        .menu-item__note {
+          grid-column: 1 / -1;
+          font-size: 0.98rem;
+        }
+
+        .menu-footnotes {
+          padding: 18px;
+          font-size: 1rem;
+        }
+
+        .menu-switch {
+          width: min(320px, 100%);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-tab {
+          min-height: 42px;
+          border-right: 0;
+          border-bottom: 0;
+          font-size: 0.75rem;
+        }
+
+        .menu-tab:last-child {
+          border-bottom: 0;
+        }
+
+        .spring-title {
+          padding: 22px 18px 10px;
+          font-size: clamp(2.15rem, 10.6vw, 3.45rem);
+        }
+
+        .spring-heading {
+          grid-template-columns: 1fr;
+          gap: 0;
+          padding: 13px 18px;
+          font-size: clamp(1.16rem, 5.8vw, 1.62rem);
+        }
+
+        .spring-heading span:nth-child(n + 2) {
+          display: none;
+        }
+
+        .spring-row {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 6px 12px;
+          padding: 14px 18px;
+          font-size: clamp(1.08rem, 5.5vw, 1.48rem);
+        }
+
+        .spring-row__volume {
+          grid-column: 1 / 2;
+          grid-row: 2 / 3;
+          justify-self: start;
+          color: #9a4f58;
+          font-size: 1rem;
+        }
+
+        .spring-row__price {
+          grid-column: 2 / 3;
+          grid-row: 1 / 2;
+        }
+
+        .gallery-section {
+          padding: 70px 14px 82px;
+        }
+
+        .gallery-shell {
+          width: 100%;
+        }
+
+        .gallery-heading {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-bottom: 28px;
+        }
+
+        .gallery-rule {
+          width: min(240px, 100%);
+          margin-bottom: 0;
+        }
+
+        .contact-section {
+          padding: 58px 14px calc(68px + env(safe-area-inset-bottom));
+        }
+
+        .contact-shell {
+          width: 100%;
+        }
+
+        .contact-heading {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-bottom: 32px;
+        }
+
+        .contact-rule {
+          width: min(240px, 100%);
+          margin-bottom: 0;
+        }
+
+        .contact-phone,
+        .contact-details {
+          padding-top: 18px;
+          padding-bottom: 18px;
+        }
+
+        .contact-phone__number {
+          font-size: clamp(1.45rem, 7.2vw, 2.3rem);
+          line-height: 1;
+        }
+
+        .contact-map {
+          height: clamp(280px, 92vw, 380px);
+          margin-top: 22px;
+        }
+
+        .contact-map__link {
+          right: 10px;
+          bottom: 10px;
+          min-height: 38px;
+          padding: 0 12px;
+          font-size: 0.68rem;
+        }
+
+        .gallery-stage {
+          min-height: clamp(330px, 112vw, 430px);
+        }
+
+        .gallery-card {
+          width: min(62vw, 235px);
+        }
+
+        .gallery-card.is-prev {
+          transform: translate(calc(-50% - 46vw), -50%) scale(0.74);
+        }
+
+        .gallery-card.is-next {
+          transform: translate(calc(-50% + 46vw), -50%) scale(0.74);
+        }
+
+        .gallery-card.is-far-prev,
+        .gallery-card.is-far-next {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html,
+        body {
+          scroll-behavior: auto;
+        }
+
+        .reveal-item {
+          opacity: 1;
+          transform: none;
+        }
+
+        .hero-typing::after {
+          animation: none;
+          opacity: 0;
+        }
+
+        .hero-menu-transition {
+          top: 100vh;
+          top: 100dvh;
+          height: 100vh;
+          height: 100dvh;
+        }
+
+        .hero-menu-transition__panel {
+          transform: translate3d(0, 0, 0);
+          will-change: auto;
+        }
+
+        .hero-menu-transition__text {
+          opacity: 1;
+          transform: none;
+          will-change: auto;
+        }
+
+        .hero-menu-transition__photos {
+          opacity: 1;
+        }
+
+        .hero-menu-transition__photo {
+          opacity: 1;
+          transform: none;
+          will-change: auto;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-transition-stage">
+      <section class="coffee-hero">
+        <img class="hero-image" src="main.png" alt="" fetchpriority="high" />
+        <nav class="hero-nav" aria-label="Главная навигация">
+          <div class="hero-nav__links">
+            <a class="hero-nav__link" href="#menu">Меню</a>
+            <a class="hero-nav__link" href="#gallery">Галерея</a>
+            <a class="hero-nav__link" href="#contacts">Контакты</a>
+          </div>
+        </nav>
+        <p class="hero-typing" aria-label="COFFEE, TEA, DESSERTS">
+          <span class="hero-typing__word" data-hero-typing-word aria-hidden="true">COFFEE</span>
+        </p>
+        <p class="hero-tagline">кофе, чай, десерты, атмосфера</p>
+        <div class="hero-icons" aria-hidden="true">
+          <span class="hero-cup-icon hero-cup-icon--one" data-hero-icon data-drift-x="-18" data-drift-y="44">
+            <img src="coffee-symbol.png" alt="" />
+          </span>
+          <span class="hero-cup-icon hero-cup-icon--two" data-hero-icon data-drift-x="22" data-drift-y="58">
+            <img src="coffee-symbol.png" alt="" />
+          </span>
+          <span class="hero-cup-icon hero-cup-icon--three" data-hero-icon data-drift-x="-12" data-drift-y="34">
+            <img src="coffee-symbol.png" alt="" />
+          </span>
+          <span class="hero-cup-icon hero-cup-icon--four" data-hero-icon data-drift-x="16" data-drift-y="38">
+            <img src="coffee-symbol.png" alt="" />
+          </span>
+          <span class="hero-cup-icon hero-cup-icon--five" data-hero-icon data-drift-x="10" data-drift-y="28">
+            <img src="coffee-symbol.png" alt="" />
+          </span>
+          <span class="hero-croissant-icon hero-croissant-icon--one" data-hero-icon data-drift-x="-10" data-drift-y="34">
+            <img src="crous-cutout.png" alt="" />
+          </span>
+          <span class="hero-croissant-icon hero-croissant-icon--two" data-hero-icon data-drift-x="14" data-drift-y="40">
+            <img src="crous-cutout.png" alt="" />
+          </span>
+          <span class="hero-croissant-icon hero-croissant-icon--three" data-hero-icon data-drift-x="-6" data-drift-y="24">
+            <img src="crous-cutout.png" alt="" />
+          </span>
+        </div>
+      </section>
+      <section class="hero-menu-transition" aria-hidden="true">
+        <div class="hero-menu-transition__panel" data-hero-menu-transition-panel>
+          <div class="hero-menu-transition__photos" data-hero-menu-transition-photos>
+            <span class="hero-menu-transition__photo hero-menu-transition__photo--one">
+              <img src="фото%20круг/касса.webp" alt="" loading="lazy" />
+            </span>
+            <span class="hero-menu-transition__photo hero-menu-transition__photo--two">
+              <img src="фото%20круг/журнал.webp" alt="" loading="lazy" />
+            </span>
+            <span class="hero-menu-transition__photo hero-menu-transition__photo--three">
+              <img src="фото%20круг/штуки.webp" alt="" loading="lazy" />
+            </span>
+            <span class="hero-menu-transition__photo hero-menu-transition__photo--four">
+              <img src="фото%20круг/торт.webp" alt="" loading="lazy" />
+            </span>
+            <span class="hero-menu-transition__photo hero-menu-transition__photo--five">
+              <img src="фото%20круг/кофе_зел.webp" alt="" loading="lazy" />
+            </span>
+          </div>
+          <div class="hero-menu-transition__center">
+            <p class="hero-menu-transition__text" data-hero-menu-transition-text>
+              Камерная спешелти-кофейня на рижской
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <main class="site-main">
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="menu-shell">
+          <div class="menu-switch" role="tablist" aria-label="Переключатель меню">
+            <button class="menu-tab" id="menu-tab-main" type="button" role="tab" aria-selected="true" aria-controls="menu-panel-main" data-menu-tab="main">
+              основное меню
+            </button>
+            <button class="menu-tab" id="menu-tab-spring" type="button" role="tab" aria-selected="false" aria-controls="menu-panel-spring" data-menu-tab="spring">
+              весеннее меню
+            </button>
+          </div>
+
+          <div class="menu-panel" id="menu-panel-main" role="tabpanel" aria-labelledby="menu-tab-main" data-menu-panel="main">
+            <div class="menu-board reveal-item">
+            <div class="menu-board__top">
+              <h1 class="menu-title" id="menu-title">основное меню</h1>
+              <span class="menu-rule" aria-hidden="true"></span>
+            </div>
+
+            <div class="menu-list">
+              <section class="menu-group" aria-label="Кофе черный">
+                <div class="menu-group__heading">
+                  <span>кофе черный</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">эспрессо</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">200</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">американо</span>
+                  <span class="menu-item__volume">0,2/0,3</span>
+                  <span class="menu-item__price">200/230</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">фильтр</span>
+                  <span class="menu-item__volume">0,2/0,3</span>
+                  <span class="menu-item__price">230/270</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Кофе с молоком">
+                <div class="menu-group__heading">
+                  <span>кофе с молоком</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">капучино</span>
+                  <span class="menu-item__volume">0,2/0,3</span>
+                  <span class="menu-item__price">240/290</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">флэт уайт</span>
+                  <span class="menu-item__volume">0,2</span>
+                  <span class="menu-item__price">240</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">латте</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">290</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">раф ванильный</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">380</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">раф фундук-миндаль</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">420</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Холодный кофе">
+                <div class="menu-group__heading">
+                  <span>холодный кофе</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">айс-латте</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">290</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">тай-кофе</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">420</span>
+                  <span class="menu-item__note">кокосовые сливки, банан, банановое молоко</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">негрони-тоник</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">400</span>
+                  <span class="menu-item__note">тоник, грейпфрутовый фреш, мята</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">бамбл</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">440</span>
+                  <span class="menu-item__note">апельсиновый или грейпфрутовый фреш</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Матча">
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">матча-латте</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">350</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">матча-латте веган</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">390</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">какао</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">350</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">горячий шоколад</span>
+                  <span class="menu-item__volume">0,35</span>
+                  <span class="menu-item__price">380</span>
+                  <span class="menu-item__note">bean-to-bar</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Чай">
+                <div class="menu-group__heading">
+                  <span>чай</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">черный, зеленый, травяной, гречишный</span>
+                  <span class="menu-item__volume">0,3/0,5</span>
+                  <span class="menu-item__price">250/350</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Чай без чая">
+                <div class="menu-group__heading">
+                  <span>чай без чая</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">облепиха-яблоко</span>
+                  <span class="menu-item__volume">0,3/0,5</span>
+                  <span class="menu-item__price">350/460</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">черника-клюква-розмарин</span>
+                  <span class="menu-item__volume">0,3/0,5</span>
+                  <span class="menu-item__price">350/460</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Лимонады">
+                <div class="menu-group__heading">
+                  <span>лимонады</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">манго/лайм/лемонграсс</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">400</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">юзу/ревень/черемуха</span>
+                  <span class="menu-item__volume">0,4</span>
+                  <span class="menu-item__price">400</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Смузи">
+                <div class="menu-group__heading">
+                  <span>смузи</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">ягодный микс</span>
+                  <span class="menu-item__volume">0,3</span>
+                  <span class="menu-item__price">420</span>
+                  <span class="menu-item__note">вишня, черника, ореховые сливки</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">фруктовый микс</span>
+                  <span class="menu-item__volume">0,3</span>
+                  <span class="menu-item__price">420</span>
+                  <span class="menu-item__note">апельсиновый фреш, клубника, банан</span>
+                </article>
+              </section>
+
+              <section class="menu-group" aria-label="Фреши">
+                <div class="menu-group__heading">
+                  <span>фреши</span>
+                  <span>л</span>
+                  <span>руб</span>
+                </div>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">грейпфрут</span>
+                  <span class="menu-item__volume">0,3</span>
+                  <span class="menu-item__price">400</span>
+                </article>
+                <article class="menu-item reveal-item">
+                  <span class="menu-item__name">апельсин</span>
+                  <span class="menu-item__volume">0,3</span>
+                  <span class="menu-item__price">400</span>
+                </article>
+              </section>
+
+              <div class="menu-footnotes reveal-item">
+                <span>дополнительный шот эспрессо +70 руб.</span>
+                <span>напиток на растительном молоке +70 руб.</span>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="menu-panel" id="menu-panel-spring" role="tabpanel" aria-labelledby="menu-tab-spring" data-menu-panel="spring" hidden>
+            <div class="spring-board reveal-item">
+              <span class="spring-flower spring-flower--top" aria-hidden="true"></span>
+              <span class="spring-flower spring-flower--mid" aria-hidden="true"></span>
+              <span class="spring-flower spring-flower--small" aria-hidden="true"></span>
+
+              <div class="spring-content">
+                <h2 class="spring-title">весеннее меню</h2>
+
+                <div class="spring-list">
+                  <section class="spring-group" aria-label="На основе кофе">
+                    <div class="spring-heading">
+                      <span>на основе кофе</span>
+                      <span>л</span>
+                      <span>руб</span>
+                    </div>
+                    <article class="spring-row">
+                      <span class="spring-row__name">Латте лимонный пирог</span>
+                      <span class="spring-row__volume">0,35</span>
+                      <span class="spring-row__price">450</span>
+                    </article>
+                    <article class="spring-row">
+                      <span class="spring-row__name">Латте клубника-сыр-роза</span>
+                      <span class="spring-row__volume">0,35</span>
+                      <span class="spring-row__price">450</span>
+                    </article>
+                    <article class="spring-row">
+                      <span class="spring-row__name">Фильтр солод-яблоко</span>
+                      <span class="spring-row__volume">0,3</span>
+                      <span class="spring-row__price">400</span>
+                    </article>
+                  </section>
+
+                  <section class="spring-group" aria-label="Без кофе">
+                    <div class="spring-heading">
+                      <span>без кофе</span>
+                      <span>л</span>
+                      <span>руб</span>
+                    </div>
+                    <article class="spring-row">
+                      <span class="spring-row__name">Какао мисо-фисташка</span>
+                      <span class="spring-row__volume">0,35</span>
+                      <span class="spring-row__price">450</span>
+                    </article>
+                    <article class="spring-row">
+                      <span class="spring-row__name">Матча сакура-адзуки</span>
+                      <span class="spring-row__volume">0,35</span>
+                      <span class="spring-row__price">450</span>
+                    </article>
+                    <article class="spring-row">
+                      <span class="spring-row__name">Чай черника-можжевельник</span>
+                      <span class="spring-row__volume">0,3/0,5</span>
+                      <span class="spring-row__price">450/550</span>
+                    </article>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-shell">
+          <div class="gallery-heading">
+            <h2 class="gallery-title" id="gallery-title">галерея</h2>
+            <span class="gallery-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="gallery-stage" data-gallery>
+            <div class="gallery-track">
+              <figure class="gallery-card is-active" data-gallery-card>
+                <img src="карусель%20/XXXL.webp" alt="Кадр из галереи Немедленно кофе 1" />
+              </figure>
+              <figure class="gallery-card is-next" data-gallery-card>
+                <img src="карусель%20/XXXL%20(1).webp" alt="Кадр из галереи Немедленно кофе 2" loading="lazy" />
+              </figure>
+              <figure class="gallery-card is-far-next" data-gallery-card>
+                <img src="карусель%20/XXXL%20(2).webp" alt="Кадр из галереи Немедленно кофе 3" loading="lazy" />
+              </figure>
+              <figure class="gallery-card is-hidden" data-gallery-card>
+                <img src="карусель%20/XXXL%20(3).webp" alt="Кадр из галереи Немедленно кофе 4" loading="lazy" />
+              </figure>
+              <figure class="gallery-card is-far-prev" data-gallery-card>
+                <img src="карусель%20/XXXL%20(4).webp" alt="Кадр из галереи Немедленно кофе 5" loading="lazy" />
+              </figure>
+              <figure class="gallery-card is-prev" data-gallery-card>
+                <img src="карусель%20/XXXL%20(5).webp" alt="Кадр из галереи Немедленно кофе 6" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery-controls" aria-label="Управление галереей">
+            <button class="gallery-button" type="button" aria-label="Предыдущее фото" data-gallery-prev>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button class="gallery-button" type="button" aria-label="Следующее фото" data-gallery-next>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contacts" aria-labelledby="contact-title">
+        <div class="contact-shell">
+          <div class="contact-heading">
+            <h2 class="contact-title" id="contact-title">контакты</h2>
+            <span class="contact-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="contact-grid">
+            <a class="contact-phone" href="tel:+79855330745" aria-label="Позвонить по номеру +7 985 533 07 45">
+              <span class="contact-phone__number">+7 (985) 533-07-45</span>
+            </a>
+
+            <div class="contact-details">
+              <div class="contact-detail">
+                <span class="contact-detail__label">адрес</span>
+                <address class="contact-address">Трифоновская ул., 61, корп. 1, Москва</address>
+              </div>
+              <p class="contact-note">ждем вас за кофе, чаем и десертами</p>
+            </div>
+          </div>
+
+          <div class="contact-map" aria-label="Карта с точкой Немедленно кофе">
+            <iframe
+              src="https://yandex.com/map-widget/v1/?from=mapframe&amp;ll=37.633002%2C55.790383&amp;mode=poi&amp;poi%5Bpoint%5D=37.633084%2C55.790338&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D106522580585&amp;z=18.48"
+              title="Немедленно кофе на Яндекс.Картах"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <a class="contact-map__link" href="https://yandex.com/maps/213/moscow/?from=mapframe&amp;ll=37.633002%2C55.790383&amp;mode=poi&amp;poi%5Bpoint%5D=37.633084%2C55.790338&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D106522580585&amp;z=18.48" target="_blank" rel="noopener">
+              Открыть в Яндекс.Картах
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="cinema-curtain" data-cinema-curtain aria-hidden="true"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      const navLinks = document.querySelectorAll('.hero-nav__link[href^="#"]');
+      const menuTabs = document.querySelectorAll("[data-menu-tab]");
+      const menuPanels = document.querySelectorAll("[data-menu-panel]");
+      const initialRevealItems = document.querySelectorAll(".menu-panel:not([hidden]) .reveal-item");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cinemaCurtain = document.querySelector("[data-cinema-curtain]");
+      const heroTransitionStage = document.querySelector(".hero-transition-stage");
+      const heroMenuTransitionPanel = document.querySelector("[data-hero-menu-transition-panel]");
+      const heroMenuTransitionText = document.querySelector("[data-hero-menu-transition-text]");
+      const heroMenuTransitionPhotos = document.querySelector("[data-hero-menu-transition-photos]");
+      const heroTagline = document.querySelector(".hero-tagline");
+      const heroTypingWord = document.querySelector("[data-hero-typing-word]");
+      const heroIcons = document.querySelectorAll("[data-hero-icon]");
+      const galleryCards = Array.from(document.querySelectorAll("[data-gallery-card]"));
+      const galleryPrev = document.querySelector("[data-gallery-prev]");
+      const galleryNext = document.querySelector("[data-gallery-next]");
+      let activeGalleryIndex = 0;
+      let isCinemaNavigating = false;
+      let heroMenuTransitionTextShown = false;
+      let heroMenuTransitionPhotosShown = false;
+      let menuScrollTriggerRefreshFrame = null;
+      const heroTypingWords = ["COFFEE", "TEA", "DESSERTS"];
+
+      const showHeroMenuTransitionPhotos = () => {
+        if (!heroMenuTransitionPhotos || heroMenuTransitionPhotosShown) {
+          return;
+        }
+
+        heroMenuTransitionPhotosShown = true;
+        heroMenuTransitionPhotos.classList.add("is-photos-shown");
+      };
+
+      const setHeroMenuTransitionTextProgress = (progress) => {
+        if (!heroMenuTransitionText || heroMenuTransitionTextShown || progress < 0.5) {
+          return;
+        }
+
+        heroMenuTransitionTextShown = true;
+        heroMenuTransitionText.classList.add("is-text-shown");
+
+        window.setTimeout(showHeroMenuTransitionPhotos, 160);
+      };
+
+      const setActiveGallery = (nextIndex) => {
+        if (!galleryCards.length) {
+          return;
+        }
+
+        activeGalleryIndex = (nextIndex + galleryCards.length) % galleryCards.length;
+
+        galleryCards.forEach((card, index) => {
+          const offset = (index - activeGalleryIndex + galleryCards.length) % galleryCards.length;
+          const state =
+            offset === 0
+              ? "is-active"
+              : offset === 1
+                ? "is-next"
+                : offset === 2
+                  ? "is-far-next"
+                  : offset === galleryCards.length - 1
+                    ? "is-prev"
+                    : offset === galleryCards.length - 2
+                      ? "is-far-prev"
+                      : "is-hidden";
+
+          card.classList.remove("is-active", "is-prev", "is-next", "is-far-prev", "is-far-next", "is-hidden");
+          card.classList.add(state);
+          card.setAttribute("aria-current", String(state === "is-active"));
+          card.setAttribute("aria-hidden", String(state === "is-hidden"));
+          card.setAttribute("aria-label", `Показать фото ${index + 1}`);
+          card.setAttribute("role", "button");
+          card.tabIndex = state === "is-hidden" ? -1 : 0;
+        });
+      };
+
+      const refreshScrollTriggersAfterMenuChange = () => {
+        if (!window.ScrollTrigger || reduceMotion) {
+          return;
+        }
+
+        if (menuScrollTriggerRefreshFrame !== null) {
+          cancelAnimationFrame(menuScrollTriggerRefreshFrame);
+        }
+
+        menuScrollTriggerRefreshFrame = requestAnimationFrame(() => {
+          menuScrollTriggerRefreshFrame = null;
+
+          ScrollTrigger.getAll().forEach((trigger) => {
+            const triggerElement = trigger.trigger;
+
+            if (!triggerElement || triggerElement === heroTransitionStage || heroTransitionStage?.contains(triggerElement)) {
+              return;
+            }
+
+            if (triggerElement.closest?.(".menu-section")) {
+              return;
+            }
+
+            trigger.refresh();
+          });
+
+          ScrollTrigger.update();
+        });
+      };
+
+      const setActiveMenu = (target, animate = true) => {
+        const currentPanel = Array.from(menuPanels).find((panel) => !panel.hidden);
+
+        if (currentPanel?.dataset.menuPanel === target) {
+          return;
+        }
+
+        let activePanel = null;
+
+        menuTabs.forEach((tab) => {
+          const isActive = tab.dataset.menuTab === target;
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+
+        menuPanels.forEach((panel) => {
+          const isActive = panel.dataset.menuPanel === target;
+          panel.hidden = !isActive;
+
+          if (isActive) {
+            activePanel = panel;
+          }
+        });
+
+        if (!activePanel) {
+          return;
+        }
+
+        const activeRevealItems = activePanel.querySelectorAll(".reveal-item");
+
+        activeRevealItems.forEach((item) => {
+          item.style.opacity = "1";
+          item.style.transform = "none";
+        });
+
+        if (animate && window.gsap && !reduceMotion) {
+          gsap.fromTo(
+            activeRevealItems,
+            { opacity: 0, y: 22 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.52,
+              stagger: 0.04,
+              ease: "power2.out",
+              overwrite: true
+            }
+          );
+
+          if (window.ScrollTrigger) {
+            refreshScrollTriggersAfterMenuChange();
+          }
+        }
+      };
+
+      menuTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => {
+          setActiveMenu(tab.dataset.menuTab);
+        });
+
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+            return;
+          }
+
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          const nextIndex = (index + direction + menuTabs.length) % menuTabs.length;
+          menuTabs[nextIndex].focus();
+          setActiveMenu(menuTabs[nextIndex].dataset.menuTab);
+        });
+      });
+
+      if (galleryPrev && galleryNext) {
+        galleryPrev.addEventListener("click", () => {
+          setActiveGallery(activeGalleryIndex - 1);
+        });
+
+        galleryNext.addEventListener("click", () => {
+          setActiveGallery(activeGalleryIndex + 1);
+        });
+      }
+
+      galleryCards.forEach((card, index) => {
+        card.addEventListener("click", () => {
+          setActiveGallery(index);
+        });
+
+        card.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") {
+            return;
+          }
+
+          event.preventDefault();
+          setActiveGallery(index);
+        });
+      });
+
+      setActiveGallery(activeGalleryIndex);
+
+      const focusTargetSection = (target) => {
+        const hadTabIndex = target.hasAttribute("tabindex");
+        const previousTabIndex = target.getAttribute("tabindex");
+
+        if (!hadTabIndex) {
+          target.setAttribute("tabindex", "-1");
+        }
+
+        target.focus({ preventScroll: true });
+
+        if (!hadTabIndex) {
+          target.removeAttribute("tabindex");
+        } else {
+          target.setAttribute("tabindex", previousTabIndex);
+        }
+      };
+
+      const jumpToNavigationTarget = (target, hash) => {
+        const previousHtmlScrollBehavior = document.documentElement.style.scrollBehavior;
+        const previousBodyScrollBehavior = document.body.style.scrollBehavior;
+        const targetTop = Math.max(0, window.scrollY + target.getBoundingClientRect().top);
+
+        document.documentElement.style.scrollBehavior = "auto";
+        document.body.style.scrollBehavior = "auto";
+        window.scrollTo({ top: targetTop, left: 0, behavior: "auto" });
+        window.history.pushState(null, "", hash);
+        focusTargetSection(target);
+
+        if (window.ScrollTrigger) {
+          ScrollTrigger.update();
+        }
+
+        requestAnimationFrame(() => {
+          document.documentElement.style.scrollBehavior = previousHtmlScrollBehavior;
+          document.body.style.scrollBehavior = previousBodyScrollBehavior;
+        });
+      };
+
+      const finishCinemaNavigation = () => {
+        document.body.classList.remove("is-cinema-transitioning");
+
+        if (cinemaCurtain) {
+          cinemaCurtain.style.opacity = "";
+          cinemaCurtain.style.visibility = "";
+          cinemaCurtain.style.transform = "";
+          cinemaCurtain.style.transition = "";
+        }
+
+        isCinemaNavigating = false;
+      };
+
+      const navigateThroughCinemaFade = (event, link) => {
+        const hash = link.getAttribute("href");
+        const target = hash && hash.startsWith("#") ? document.getElementById(hash.slice(1)) : null;
+
+        if (!target) {
+          return;
+        }
+
+        event.preventDefault();
+
+        if (isCinemaNavigating) {
+          return;
+        }
+
+        isCinemaNavigating = true;
+
+        if (reduceMotion || !cinemaCurtain) {
+          jumpToNavigationTarget(target, hash);
+          finishCinemaNavigation();
+          return;
+        }
+
+        document.body.classList.add("is-cinema-transitioning");
+
+        if (window.gsap) {
+          gsap.killTweensOf(cinemaCurtain);
+          cinemaCurtain.style.transition = "none";
+          gsap.set(cinemaCurtain, { autoAlpha: 0, scale: 1.04 });
+          gsap
+            .timeline({
+              defaults: { ease: "power3.inOut" },
+              onComplete: finishCinemaNavigation
+            })
+            .to(cinemaCurtain, { autoAlpha: 1, scale: 1, duration: 0.48 })
+            .add(() => {
+              jumpToNavigationTarget(target, hash);
+            }, "+=0.08")
+            .to(cinemaCurtain, { autoAlpha: 0, duration: 0.62, ease: "power2.out" }, "+=0.12");
+          return;
+        }
+
+        requestAnimationFrame(() => {
+          cinemaCurtain.style.opacity = "1";
+        });
+
+        window.setTimeout(() => {
+          jumpToNavigationTarget(target, hash);
+
+          window.setTimeout(() => {
+            cinemaCurtain.style.opacity = "0";
+            window.setTimeout(finishCinemaNavigation, 620);
+          }, 160);
+        }, 560);
+      };
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          navigateThroughCinemaFade(event, link);
+        });
+      });
+
+      if (heroTypingWord) {
+        if (reduceMotion) {
+          heroTypingWord.textContent = heroTypingWords[0];
+        } else {
+          let typingWordIndex = 0;
+          let typingLetterIndex = 0;
+          let isDeletingTypingWord = false;
+
+          const tickHeroTyping = () => {
+            const currentWord = heroTypingWords[typingWordIndex];
+            heroTypingWord.textContent = currentWord.slice(0, typingLetterIndex);
+
+            let delay = 91;
+
+            if (!isDeletingTypingWord && typingLetterIndex < currentWord.length) {
+              typingLetterIndex += 1;
+            } else if (!isDeletingTypingWord) {
+              isDeletingTypingWord = true;
+              delay = 728;
+            } else if (typingLetterIndex > 0) {
+              typingLetterIndex -= 1;
+              delay = 55;
+            } else {
+              isDeletingTypingWord = false;
+              typingWordIndex = (typingWordIndex + 1) % heroTypingWords.length;
+              delay = 195;
+            }
+
+            window.setTimeout(tickHeroTyping, delay);
+          };
+
+          tickHeroTyping();
+        }
+      }
+
+      if (heroIcons.length && !reduceMotion) {
+        const moveHeroIcons = () => {
+          const heroRect = document.querySelector(".coffee-hero").getBoundingClientRect();
+          const progress = Math.min(Math.max(-heroRect.top / heroRect.height, 0), 1);
+
+          heroIcons.forEach((icon) => {
+            const x = (Number(icon.dataset.driftX) || 0) * progress;
+            const y = (Number(icon.dataset.driftY) || 32) * progress;
+
+            if (window.gsap) {
+              gsap.set(icon, { x, y });
+            } else {
+              icon.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            }
+          });
+        };
+
+        window.addEventListener("scroll", moveHeroIcons, { passive: true });
+        window.addEventListener("resize", moveHeroIcons);
+        moveHeroIcons();
+      }
+
+      if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.set(initialRevealItems, { opacity: 0, y: 28 });
+
+        if (heroMenuTransitionPanel) {
+          gsap.fromTo(
+            heroMenuTransitionPanel,
+            { y: () => window.innerHeight, yPercent: 0 },
+            {
+              y: 0,
+              yPercent: 0,
+              force3D: true,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".hero-transition-stage",
+                start: "top top",
+                end: "+=100%",
+                scrub: true,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => setHeroMenuTransitionTextProgress(self.progress),
+                onRefresh: (self) => setHeroMenuTransitionTextProgress(self.progress)
+              }
+            }
+          );
+        }
+
+        if (heroTagline) {
+          gsap.fromTo(
+            heroTagline,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              delay: 0.18,
+              ease: "power3.out"
+            }
+          );
+        }
+
+        initialRevealItems.forEach((item, index) => {
+          gsap.to(item, {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            delay: Math.min(index * 0.025, 0.18),
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 88%",
+              toggleActions: "play none none reverse"
+            }
+          });
+        });
+
+        gsap.fromTo(
+          ".gallery-heading, .gallery-stage, .gallery-controls",
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.78,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".gallery-section",
+              start: "top 78%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+
+        gsap.fromTo(
+          ".contact-heading, .contact-phone, .contact-details, .contact-map",
+          { opacity: 0, y: 34 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.82,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".contact-section",
+              start: "top 78%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      } else {
+        if (heroTransitionStage && heroMenuTransitionPanel && !reduceMotion) {
+          let heroMenuTransitionFrame = null;
+
+          const updateHeroMenuTransitionFallback = () => {
+            const progress = Math.min(Math.max(-heroTransitionStage.getBoundingClientRect().top / window.innerHeight, 0), 1);
+            const offset = (1 - progress) * window.innerHeight;
+            heroMenuTransitionPanel.style.transform = `translate3d(0, ${offset}px, 0)`;
+            setHeroMenuTransitionTextProgress(progress);
+          };
+
+          const requestHeroMenuTransitionFallbackUpdate = () => {
+            if (heroMenuTransitionFrame !== null) {
+              return;
+            }
+
+            heroMenuTransitionFrame = requestAnimationFrame(() => {
+              heroMenuTransitionFrame = null;
+              updateHeroMenuTransitionFallback();
+            });
+          };
+
+          window.addEventListener("scroll", requestHeroMenuTransitionFallbackUpdate, { passive: true });
+          window.addEventListener("resize", requestHeroMenuTransitionFallbackUpdate);
+          updateHeroMenuTransitionFallback();
+        } else if (heroMenuTransitionPanel) {
+          heroMenuTransitionPanel.style.transform = "translate3d(0, 0, 0)";
+
+          if (heroMenuTransitionText) {
+            heroMenuTransitionTextShown = true;
+            heroMenuTransitionText.classList.add("is-text-shown");
+          }
+
+          showHeroMenuTransitionPhotos();
+        }
+
+        document.querySelectorAll(".reveal-item").forEach((item) => {
+          item.style.opacity = "1";
+          item.style.transform = "none";
+        });
+
+      }
+    </script>
+  </body>
+</html>
